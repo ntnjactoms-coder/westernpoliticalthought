@@ -123,7 +123,7 @@ const input=document.getElementById('search'), count=document.getElementById('co
 function filter(){const q=input.value.toLowerCase().trim();let total=0,shown=0;['essential','additional'].forEach(id=>{document.querySelectorAll('#'+id+' li').forEach(li=>{total++;const ok=li.textContent.toLowerCase().includes(q);li.classList.toggle('hidden',!ok);if(ok)shown++;});});count.textContent=q?(shown+' of '+total+' readings'):total+' readings';}
 input.addEventListener('input',filter);filter();
 async function copyPrompt(id,btn){const text=document.getElementById(id).innerText;try{await navigator.clipboard.writeText(text);const old=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=old,1600);}catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById(id));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);btn.textContent='Select text, then copy';}}
-const navlinks=[...document.querySelectorAll('nav a')];const targets=navlinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const navlinks=[...document.querySelectorAll('nav a[href^="#"]')];const targets=navlinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navlinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}),{rootMargin:'-20% 0px -70% 0px'});
 targets.forEach(s=>observer.observe(s));
 
@@ -146,6 +146,13 @@ function lookupMarks() {
     errP.classList.remove('hidden');
     return;
   }
+  const isAbsent = student.rounded === null;
+  const fmt = (val) => (val === null ? '—' : val);
+  const badgeText = isAbsent ? 'Absent / Not Graded' : `Final Marks: ${student.rounded} / 20`;
+  const totalText = isAbsent
+    ? 'Absent / Not Graded'
+    : `${student.rounded}${student.total !== null && student.total % 1 !== 0 ? ' (rounded off)' : ''}`;
+
   resDiv.innerHTML = `
     <div class="callout" style="margin-top:0">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
@@ -153,7 +160,7 @@ function lookupMarks() {
           <strong style="font-size:17px">${student.name}</strong><br>
           <span class="note">Register No: ${reg}</span>
         </div>
-        <span class="badge" style="font-size:14px">Final Marks: ${student.rounded} / 20</span>
+        <span class="badge" style="font-size:14px">${badgeText}</span>
       </div>
     </div>
     <div class="table-wrap">
@@ -166,11 +173,11 @@ function lookupMarks() {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Authenticity and independent thinking</td><td>${student.auth}</td><td>5</td></tr>
-          <tr><td>Engagement with alternative viewpoints</td><td>${student.engage}</td><td>5</td></tr>
-          <tr><td>Intellectual curiosity and openness to learning</td><td>${student.curiosity}</td><td>5</td></tr>
-          <tr><td>Sustained participation and commitment</td><td>${student.sustain}</td><td>5</td></tr>
-          <tr><td><strong>Total Marks</strong></td><td><strong>${student.rounded}${student.total !== null && student.total % 1 !== 0 ? ' (rounded off)' : ''}</strong></td><td><strong>20</strong></td></tr>
+          <tr><td>Authenticity and independent thinking</td><td>${fmt(student.auth)}</td><td>5</td></tr>
+          <tr><td>Engagement with alternative viewpoints</td><td>${fmt(student.engage)}</td><td>5</td></tr>
+          <tr><td>Intellectual curiosity and openness to learning</td><td>${fmt(student.curiosity)}</td><td>5</td></tr>
+          <tr><td>Sustained participation and commitment</td><td>${fmt(student.sustain)}</td><td>5</td></tr>
+          <tr><td><strong>Total Marks</strong></td><td><strong>${totalText}</strong></td><td><strong>20</strong></td></tr>
         </tbody>
       </table>
     </div>`;
