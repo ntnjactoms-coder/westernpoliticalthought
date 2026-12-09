@@ -32,19 +32,41 @@ main{min-width:0}section{background:var(--white);border:1px solid var(--line);bo
 .marks-rounded{font-family:Inter,system-ui,sans-serif;font-size:.86rem;color:var(--muted);font-weight:400;margin-left:4px}
 .marks-error{color:#8b2626;background:#fdf2f2;border:1px solid #f0caca;border-radius:10px;padding:12px 15px;font-size:.94rem}
 
-.diary-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 10px}
-.diary-bar input{flex:1 1 200px;min-width:0;padding:10px 13px;border:1px solid #cfd8ce;border-radius:10px;background:#fffefb;color:var(--ink);font:inherit;font-size:.92rem}
-.diary-bar select{flex:1 1 210px;min-width:0;padding:10px 12px;border:1px solid #cfd8ce;border-radius:10px;background:#fffefb;color:var(--ink);font:inherit;font-size:.92rem}
-.diary-bar input:focus,.diary-bar select:focus{outline:2px solid var(--green);outline-offset:2px}
-.diary-btn{background:var(--sage);color:var(--green);border:1px solid #cfd8ce;border-radius:10px;padding:9px 13px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:background .18s ease}
-.diary-btn:hover:not(:disabled){background:var(--sage2)}
-.diary-btn:disabled{opacity:.45;cursor:not-allowed}
-.diary-status{color:var(--muted);font-size:.84rem;margin:0 0 10px}
-.diary-entry-card{border:1px solid var(--line);border-left:4px solid var(--green);background:#fbfbf7;border-radius:0 12px 12px 0;padding:18px}
-.diary-entry-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
-.diary-entry-date{font-family:Georgia,"Merriweather",serif;font-size:1.18rem;color:var(--green);margin:0}
-.diary-entry-index{font-size:.82rem;color:var(--muted);font-weight:600}
-.diary-entry-desc{font-size:.95rem;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+/* Course Diary Dashboard */
+.diary-head-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:8px}
+.diary-head-row h2{margin:0}
+.diary-head-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.diary-action-btn{cursor:pointer;border:0;border-radius:6px;padding:.42rem .78rem;background:var(--green);color:#fff;font:600 .8rem Inter,system-ui,sans-serif}
+.diary-action-btn:hover{background:var(--green2)}
+.diary-sheet-link{font:600 .82rem Inter,system-ui,sans-serif;color:var(--green);text-decoration:none;border:1px solid var(--line);padding:.38rem .7rem;border-radius:6px;background:var(--white)}
+.diary-sheet-link:hover{background:var(--sage2)}
+.diary-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin:1rem 0}
+.diary-stat{background:#fbfbf7;border:1px solid var(--line);border-radius:8px;padding:.85rem 1rem}
+.diary-stat strong{display:block;font-size:1.45rem;color:var(--green);line-height:1.2;font-family:Georgia,"Merriweather",serif}
+.diary-stat span{font:600 .78rem Inter,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.diary-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.diary-filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.diary-pill{background:#fbfbf7;color:var(--green);border:1px solid var(--line);padding:.4rem .75rem;border-radius:99px;font:600 .82rem Inter,system-ui,sans-serif;cursor:pointer}
+.diary-pill.active{background:var(--green);color:#fff;border-color:var(--green)}
+.diary-search-input{flex:1;min-width:200px;padding:.52rem .8rem;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.92rem;background:#fffefb;color:var(--ink)}
+.diary-search-input:focus{outline:2px solid var(--green);outline-offset:1px}
+.diary-sort-btn{cursor:pointer;padding:.5rem .8rem;font:600 .82rem Inter,system-ui,sans-serif;background:#fbfbf7;color:var(--green);border:1px solid var(--line);border-radius:6px}
+.diary-sort-btn:hover{background:var(--sage2)}
+.diary-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:1rem;align-items:start}
+.diary-list{max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:#fbfbf7}
+.diary-item{padding:.75rem .9rem;border-bottom:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.diary-item:last-child{border-bottom:0}
+.diary-item:hover{background:var(--sage2)}
+.diary-item.active{background:var(--green);color:#fff}
+.diary-item.active .diary-unit-badge{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
+.diary-date{font:700 .88rem Inter,system-ui,sans-serif}
+.diary-unit-badge{font:600 .75rem Inter,system-ui,sans-serif;padding:.15rem .45rem;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--green)}
+.diary-detail{border:1px solid var(--line);border-radius:10px;background:#fbfbf7;padding:1.4rem;min-height:300px}
+.diary-summary{white-space:pre-wrap;font-size:.96rem;line-height:1.65;margin:.8rem 0}
+.diary-box{background:var(--paper);border-left:3px solid var(--green);padding:.8rem 1rem;margin:.8rem 0;border-radius:0 6px 6px 0}
+.diary-box h4{margin:0 0 .3rem;font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--green)}
+.diary-box p{margin:0;white-space:pre-wrap;font-size:.92rem}
+@media(max-width:750px){.diary-grid{grid-template-columns:1fr}.diary-list{max-height:240px}}
 </style>
 <style id="resource-columns-clean-fix">
 #readings .resource-columns {
@@ -79,7 +101,7 @@ main{min-width:0}section{background:var(--white);border:1px solid var(--line);bo
 }
 </style></head><body><header class="masthead"><p class="kicker">Course plan · Theory · Semester VIII</p><h1>Critical Traditions in Political Theory</h1><p class="subtitle">POL403A-8 · Bachelor of Arts (Political Science), Semester VIII</p><div class="pills"><span class="pill">Department: International Studies, Political Science and History</span><span class="pill">4 credits</span><span class="pill">60 contact hours</span><span class="pill">Lectures, discussions, article reviews &amp; documentary films</span></div></header>
 <div class="quickstats"><div class="stat"><strong>4</strong><span>Units</span></div><div class="stat"><strong>15</strong><span>Weeks</span></div><div class="stat"><strong>60</strong><span>Teaching hours · 4 per week</span></div><div class="stat"><strong>4</strong><span>Course credits</span></div></div>
-<div class="layout"><nav class="sidebar"><h2>On this page</h2><a href="#overview">Course overview</a><a href="#outcomes">Learning outcomes</a><a href="#units">Syllabus</a><a href="#topics">Topic breakdown</a><a href="#lesson-plan">15-week teaching plan</a><a href="#course-diary">Course Diary</a><a href="#readings">Reading lists</a><a href="#readings">Films, videos &amp; audio lectures</a><a href="#assessment">Assessment pattern</a><a href="#cia1">CIA 1 · Close reading</a><a href="#cia1-marks">CIA 1 Marks</a><a href="#cia3">CIA 3 · Reflection</a><a href="#rubric">CIA 3 rubric</a><a href="#mappings">CO–PO mapping</a></nav><main><section id="overview"><p class="eyebrow">01 · Orientation</p><h2>Course overview</h2><p>This course introduces students to the critical traditions in political theory that question, revise and reconstruct the foundations of modern political thought. It engages with Marxism, feminism, postcolonialism, ecological thought and other radical approaches that interrogate power, domination and inequality. Students approach theory as a mode of critique and resistance, foregrounding the relationship between knowledge, emancipation and politics. Through a study of diverse thinkers and traditions, they develop a critical perspective on the structures of capitalism, patriarchy, colonialism and ecological crisis.</p><div class="two-col" style="margin-top:20px"><div class="subcard"><h3>Course objectives</h3><p>The course aims to:</p><ul><li>Introduce students to major critical traditions in political theory</li><li>Help students understand theory as a mode of critique</li><li>Engage students with Marxism, feminism and postcolonialism</li></ul></div><div class="subcard"><h3>Pedagogy &amp; 21st-century skills</h3><p>Lectures and discussions, review of articles and documentary films.</p><p><strong>21st-century skills (proposed)</strong></p><div class="tagrow"><span class="tag">Critical thinking</span><span class="tag">Analytical thinking</span><span class="tag">Written and oral communication</span></div></div></div><div class="subcard" style="margin-top:16px"><h3>Sustainable Development Goals (proposed)</h3><div class="tagrow"><span class="tag">SDG 5 · Gender equality</span><span class="tag">SDG 10 · Reduced inequalities</span><span class="tag">SDG 13 · Climate action</span></div></div></section><section id="outcomes"><p class="eyebrow">02 · What you will learn</p><h2>Course learning outcomes</h2><p>By the end of the course, students will be able to:</p><div class="table-wrap"><table><tbody><tr><th>Ref.</th><th>Outcome description</th><th>RBT domain</th><th>Highest RBT level</th></tr><tr><td>CO1</td><td>Demonstrate an understanding of the major critical traditions in political theory and their historical evolution</td><td>Cognitive</td><td>L2 – Understand</td></tr><tr><td>CO2</td><td>Critically engage with concepts of power, ideology and domination through the lens of critical thought</td><td>Cognitive</td><td>L4 – Analyse</td></tr><tr><td>CO3</td><td>Analyse contemporary political, social and ecological issues using insights from critical theory</td><td>Cognitive</td><td>L4 – Analyse</td></tr><tr><td>CO4</td><td>Develop coherent analytical arguments in written and oral forms on debates in critical political theory</td><td>Cognitive</td><td>L5 – Evaluate</td></tr></tbody></table></div></section><section id="units"><p class="eyebrow">03 · Syllabus</p><h2>Syllabus</h2><p class="section-note">Unit teaching hours and topic titles are reproduced from the course plan.</p><div class="unit-grid syllabus-units"><article class="unit"><div class="unit-head"><span class="unit-num">UNIT I</span><span class="hours">15 teaching hours</span></div><h3>Introduction to Critical Political Theory</h3><ul><li>The meaning and purpose of critique — 4 hours</li><li>The Frankfurt School and the origins of critical theory — 4 hours</li><li>Enlightenment, modernity and the question of emancipation — 4 hours</li><li>Power, ideology and culture — 3 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT II</span><span class="hours">15 teaching hours</span></div><h3>Ecology and Neo-Marxism</h3><ul><li>Marx’s critique of capitalism and alienation — 4 hours</li><li>Gramsci’s concept of cultural hegemony — 3 hours</li><li>Ecological traditions of political thought: Murray Bookchin and Vandana Shiva — 3 hours</li><li>Ecological traditions of political thought: political ecology and environmental justice — 3 hours</li><li>Environmental justice and the political ecology of resistance — 2 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT III</span><span class="hours">15 teaching hours</span></div><h3>Feminist, Postcolonial and Critical Race Traditions</h3><ul><li>Feminist political theory: gender, patriarchy and the public-private divide — 4 hours</li><li>Postcolonial theory: empire, knowledge and resistance — 4 hours</li><li>Critical race theory: race, power and the state — 4 hours</li><li>Intersectionality and global feminist thought — 3 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT IV</span><span class="hours">15 teaching hours</span></div><h3>Contemporary Critical Traditions and the Politics of Resistance</h3><ul><li>Foucault: power, discourse and biopolitics — 4 hours</li><li>Judith Butler and the politics of performativity — 4 hours</li><li>Achille Mbembe and necropolitics — 3 hours</li><li>Decolonizing political theory: Global South perspectives — 4 hours</li></ul></article></div></section><section id="topics"><p class="eyebrow">04 · Syllabus</p><h2>Topic breakdown</h2><div class="table-wrap"><table><tbody><tr><th>Topic no.</th><th>Content description</th><th>Hours</th></tr><tr><td>U1-T1</td><td>The meaning and purpose of critique</td><td>4</td></tr><tr><td>U1-T2</td><td>The Frankfurt School and the origins of critical theory</td><td>4</td></tr><tr><td>U1-T3</td><td>Enlightenment, modernity and the question of emancipation</td><td>4</td></tr><tr><td>U1-T4</td><td>Power, ideology and culture</td><td>3</td></tr><tr><td>U2-T1</td><td>Marx’s critique of capitalism and alienation</td><td>4</td></tr><tr><td>U2-T2</td><td>Gramsci’s concept of cultural hegemony</td><td>3</td></tr><tr><td>U2-T3</td><td>Ecological traditions of political thought: Murray Bookchin and Vandana Shiva</td><td>3</td></tr><tr><td>U2-T4</td><td>Ecological traditions of political thought: political ecology and environmental justice</td><td>3</td></tr><tr><td>U2-T5</td><td>Environmental justice and the political ecology of resistance</td><td>2</td></tr><tr><td>U3-T1</td><td>Feminist political theory: gender, patriarchy and the public-private divide</td><td>4</td></tr><tr><td>U3-T2</td><td>Postcolonial theory: empire, knowledge and resistance</td><td>4</td></tr><tr><td>U3-T3</td><td>Critical race theory: race, power and the state</td><td>4</td></tr><tr><td>U3-T4</td><td>Intersectionality and global feminist thought</td><td>3</td></tr><tr><td>U4-T1</td><td>Foucault: power, discourse and biopolitics</td><td>4</td></tr><tr><td>U4-T2</td><td>Judith Butler and the politics of performativity</td><td>4</td></tr><tr><td>U4-T3</td><td>Achille Mbembe and necropolitics</td><td>3</td></tr><tr><td>U4-T4</td><td>Decolonizing political theory: Global South perspectives</td><td>4</td></tr></tbody></table></div></section><section id="lesson-plan"><p class="eyebrow">05 · Week by week</p><h2>15-week teaching plan</h2><div class="callout">Fifteen weeks at 4 contact hours a week give 60 hours. Units change mid-week in Weeks 4, 8 and 12 so that each unit totals exactly 15 hours. † marks a suggested supplementary reading.</div><details class="week"><summary><span class="weekno">Week 1</span><span class="weektopic">Course orientation; the meaning and purpose of critique (U1-T1, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, discussion, inquiry-based learning</p></div><div><h4>Reference resources</h4><p>Horkheimer, “Traditional and Critical Theory” (Critical Theory: Selected Essays); Benhabib, Critique, Norm, and Utopia (opening chapters)</p><h4>Additional details</h4><p>CIA 3, Essay 1 written in class without readings, as a baseline</p></div></div></details><details class="week"><summary><span class="weekno">Week 2</span><span class="weektopic">The Frankfurt School and the origins of critical theory (U1-T2, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Horkheimer (selected essays); Adorno, Minima Moralia (selected aphorisms); Benhabib; † Adorno and Horkheimer, Dialectic of Enlightenment</p><h4>Additional details</h4><p>Essay 1 collected and held by the instructor</p></div></div></details><details class="week"><summary><span class="weekno">Week 3</span><span class="weektopic">Enlightenment, modernity and the question of emancipation (U1-T3, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, debate</p></div><div><h4>Reference resources</h4><p>Habermas, The Theory of Communicative Action; Adorno, Minima Moralia; † Kant, “What Is Enlightenment?”; † Adorno and Horkheimer</p><h4>Additional details</h4><p>Article review 1 on technology, rationality and freedom (prepares for Essay 2)</p></div></div></details><details class="week"><summary><span class="weekno">Week 4</span><span class="weektopic">Power, ideology and culture (U1-T4, 3 h); Marx’s critique of capitalism and alienation, introduction (U2-T1, 1 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1, U2</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Althusser, “Ideology and Ideological State Apparatuses”; Marx, Economic and Philosophic Manuscripts of 1844; † Marcuse, One-Dimensional Man</p><h4>Additional details</h4><p>CIA 1, in-class close reading and summary (instructor-selected text from Unit I readings). Unit I complete</p></div></div></details><details class="week"><summary><span class="weekno">Week 5</span><span class="weektopic">Marx’s critique of capitalism and alienation (U2-T1, 3 h); Gramsci on cultural hegemony (U2-T2, 1 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Marx, Manuscripts of 1844 (estranged labour); Gramsci, Selections from the Prison Notebooks</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 6</span><span class="weektopic">Gramsci on cultural hegemony (U2-T2, 2 h); Bookchin and Shiva (U2-T3, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Gramsci; Mouffe, The Return of the Political; † Bookchin, The Ecology of Freedom; † Shiva, Staying Alive</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 7</span><span class="weektopic">Bookchin and Shiva (U2-T3, 1 h); political ecology and environmental justice (U2-T4, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, documentary screening</p></div><div><h4>Reference resources</h4><p>O’Connor, Natural Causes; † Robbins, Political Ecology; † Guha and Martinez-Alier, Varieties of Environmentalism</p><h4>Additional details</h4><p>Documentary screening and discussion (instructor to select, e.g. The Story of Stuff)</p></div></div></details><details class="week"><summary><span class="weekno">Week 8</span><span class="weektopic">Environmental justice and the political ecology of resistance (U2-T5, 2 h); feminist political theory: gender, patriarchy and the public-private divide (U3-T1, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2, U3</p><h4>Andragogy</h4><p>Lecture, discussion, research-based learning</p></div><div><h4>Reference resources</h4><p>† Nixon, Slow Violence; O’Connor; hooks, Feminist Theory: From Margin to Center</p><h4>Additional details</h4><p>Unit II complete; revision for MSE</p></div></div></details><details class="week"><summary><span class="weekno">Week 9</span><span class="weektopic">Feminist political theory (U3-T1, 2 h); postcolonial theory: empire, knowledge and resistance (U3-T2, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>hooks; Fraser, Fortunes of Feminism; † Pateman, The Sexual Contract; Said, Orientalism (introduction)</p><h4>Additional details</h4><p>MSE (CIA 2) on Units I–II, tentative; date per centralised schedule. Article review 2 on feminist theory</p></div></div></details><details class="week"><summary><span class="weekno">Week 10</span><span class="weektopic">Postcolonial theory (U3-T2, 2 h); critical race theory: race, power and the state (U3-T3, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, discussion</p></div><div><h4>Reference resources</h4><p>Said, Orientalism; † Fanon, The Wretched of the Earth; Young, Justice and the Politics of Difference; † Mills, The Racial Contract</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 11</span><span class="weektopic">Critical race theory (U3-T3, 2 h); intersectionality and global feminist thought (U3-T4, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Crenshaw, “Mapping the Margins”; Mohanty, “Under Western Eyes Revisited”; hooks; † Mills</p><h4>Additional details</h4><p>Documentary screening and discussion (instructor to select, e.g. 13th)</p></div></div></details><details class="week"><summary><span class="weekno">Week 12</span><span class="weektopic">Intersectionality and global feminist thought (U3-T4, 1 h); Foucault on power, discourse and biopolitics (U4-T1, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3, U4</p><h4>Andragogy</h4><p>Lecture, discussion, inquiry-based learning</p></div><div><h4>Reference resources</h4><p>Mohanty; Foucault, Discipline and Punish (“Panopticism”); † Foucault, The History of Sexuality, Vol. 1</p><h4>Additional details</h4><p>Unit III complete. Article review 3 on power and surveillance</p></div></div></details><details class="week"><summary><span class="weekno">Week 13</span><span class="weektopic">Foucault (U4-T1, 1 h); Judith Butler and the politics of performativity (U4-T2, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Butler, Gender Trouble; Brown, Undoing the Demos; Foucault</p><h4>Additional details</h4><p>CIA 3, Essay 2 set (technology and human freedom)</p></div></div></details><details class="week"><summary><span class="weekno">Week 14</span><span class="weektopic">Butler (U4-T2, 1 h); Achille Mbembe and necropolitics (U4-T3, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, discussion, documentary screening</p></div><div><h4>Reference resources</h4><p>Butler; Connolly, Identity/Difference; Mbembe, “Necropolitics”</p><h4>Additional details</h4><p>CIA 3, Essay 2 due. Documentary screening and discussion (instructor to select, e.g. Examined Life)</p></div></div></details><details class="week"><summary><span class="weekno">Week 15</span><span class="weektopic">Decolonizing political theory: Global South perspectives (U4-T4, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, problem-based learning</p></div><div><h4>Reference resources</h4><p>Mbembe; Said; Mohanty; † Fanon; † Santos, Epistemologies of the South</p><h4>Additional details</h4><p>CIA 3, Reflective Essay due. Course review and ESE preparation. Unit IV complete</p></div></div></details></section><section id="course-diary"><p class="eyebrow">06 · Live Log</p><h2>Course Diary</h2><div class="diary-bar"><input id="diary-search" type="search" placeholder="Search by date or description…" autocomplete="off" aria-label="Search course diary" /><button type="button" class="diary-btn" id="diary-prev" aria-label="Older entry">←</button><select id="diary-date-select" aria-label="Select course diary date"><option value="">Loading dates…</option></select><button type="button" class="diary-btn" id="diary-next" aria-label="Newer entry">→</button><button type="button" class="diary-btn" id="diary-refresh" title="Refresh from Google Sheet">↻</button><a class="diary-btn" href="https://docs.google.com/spreadsheets/d/1P7ReYGkmffgbQtfkx_8pQGD8ngk-OhlcsBPJCMYxl2I/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Sheet ↗</a></div><p id="diary-status" class="diary-status" aria-live="polite">Loading course diary…</p><div id="diary-card-container"></div></section><section id="readings"><p class="eyebrow">07 · Reference materials</p><h2>Reading lists &amp; audiovisual sources</h2><div class="resource-search"><label for="resource-search-input">Search reading materials and resources</label><input id="resource-search-input" type="search" placeholder="Search readings, authors, films, videos, lectures…" autocomplete="off" aria-describedby="resource-search-count" /><span id="resource-search-count" class="search-count" aria-live="polite">All resources</span></div><p id="resource-search-empty" class="resource-empty">No matching resources found.</p><div class="resource-columns"><div class="resource-stack reading-stack"><div class="subcard"><h3>Essential readings</h3><ul><li>Adorno, Theodor. Minima Moralia: Reflections from Damaged Life. Verso, 2005.</li><li>Althusser, Louis. “Ideology and Ideological State Apparatuses.” Lenin and Philosophy and Other Essays. Monthly Review Press, 1971.</li><li>Benhabib, Seyla. Critique, Norm, and Utopia: A Study of the Foundations of Critical Theory. Columbia University Press, 1986.</li><li>Brown, Wendy. Undoing the Demos: Neoliberalism’s Stealth Revolution. Zone Books, 2015.</li><li>Butler, Judith. Gender Trouble: Feminism and the Subversion of Identity. Routledge, 1990.</li><li>Connolly, William E. Identity/Difference: Democratic Negotiations of Political Paradox. University of Minnesota Press, 2002.</li><li>Crenshaw, Kimberlé. “Mapping the Margins: Intersectionality, Identity Politics, and Violence Against Women of Color.” Stanford Law Review 43.6 (1991).</li><li>Foucault, Michel. Discipline and Punish: The Birth of the Prison. Vintage, 1977.</li><li>Fraser, Nancy. Fortunes of Feminism: From State-Managed Capitalism to Neoliberal Crisis. Verso, 2013.</li><li>Gramsci, Antonio. Selections from the Prison Notebooks. International Publishers, 1971.</li><li>Habermas, Jürgen. The Theory of Communicative Action. Beacon Press, 1984.</li><li>Horkheimer, Max. Critical Theory: Selected Essays. Continuum, 1982.</li><li>hooks, bell. Feminist Theory: From Margin to Center. South End Press, 1984.</li><li>Marx, Karl. Economic and Philosophic Manuscripts of 1844.</li><li>Mbembe, Achille. “Necropolitics.” Public Culture 15.1 (2003): 11–40.</li><li>Mohanty, Chandra Talpade. “Under Western Eyes Revisited.” Signs 28.2 (2003): 499–535.</li><li>Mouffe, Chantal. The Return of the Political. Verso, 1993.</li><li>O’Connor, James. Natural Causes: Essays in Ecological Marxism. Guilford Press, 1998.</li><li>Said, Edward W. Orientalism. Penguin, 1978.</li><li>Young, Iris Marion. Justice and the Politics of Difference. Princeton University Press, 1990.</li></ul><h3>Suggested supplementary readings</h3><p><em>Not in the syllabus; added where a topic has no essential reading, marked † in the lesson plan.</em></p><ul><li>Adorno, Theodor and Max Horkheimer. Dialectic of Enlightenment. 1947.</li><li>Bookchin, Murray. The Ecology of Freedom. 1982.</li><li>Fanon, Frantz. The Wretched of the Earth. 1961.</li><li>Foucault, Michel. The History of Sexuality, Vol. 1. 1976.</li><li>Guha, Ramachandra and Joan Martinez-Alier. Varieties of Environmentalism: Essays North and South. 1997.</li><li>Kant, Immanuel. “An Answer to the Question: What Is Enlightenment?” 1784.</li><li>Marcuse, Herbert. One-Dimensional Man. 1964.</li><li>Mills, Charles W. The Racial Contract. 1997.</li><li>Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Harvard University Press, 2011.</li><li>Pateman, Carole. The Sexual Contract. 1988.</li><li>Robbins, Paul. Political Ecology: A Critical Introduction. 2004.</li><li>Santos, Boaventura de Sousa. Epistemologies of the South. Routledge, 2014.</li><li>Shiva, Vandana. Staying Alive: Women, Ecology and Development. 1988.</li></ul></div></div><div class="resource-stack audiovisual-stack"><div class="subcard"><h3>Audio / video lectures and interviews</h3><ul>
+<div class="layout"><nav class="sidebar"><h2>On this page</h2><a href="#overview">Course overview</a><a href="#outcomes">Learning outcomes</a><a href="#units">Syllabus</a><a href="#topics">Topic breakdown</a><a href="#lesson-plan">15-week teaching plan</a><a href="#course-diary">Course Diary</a><a href="#readings">Reading lists</a><a href="#readings">Films, videos &amp; audio lectures</a><a href="#assessment">Assessment pattern</a><a href="#cia1">CIA 1 · Close reading</a><a href="#cia1-marks">CIA 1 Marks</a><a href="#cia3">CIA 3 · Reflection</a><a href="#rubric">CIA 3 rubric</a><a href="#mappings">CO–PO mapping</a></nav><main><section id="overview"><p class="eyebrow">01 · Orientation</p><h2>Course overview</h2><p>This course introduces students to the critical traditions in political theory that question, revise and reconstruct the foundations of modern political thought. It engages with Marxism, feminism, postcolonialism, ecological thought and other radical approaches that interrogate power, domination and inequality. Students approach theory as a mode of critique and resistance, foregrounding the relationship between knowledge, emancipation and politics. Through a study of diverse thinkers and traditions, they develop a critical perspective on the structures of capitalism, patriarchy, colonialism and ecological crisis.</p><div class="two-col" style="margin-top:20px"><div class="subcard"><h3>Course objectives</h3><p>The course aims to:</p><ul><li>Introduce students to major critical traditions in political theory</li><li>Help students understand theory as a mode of critique</li><li>Engage students with Marxism, feminism and postcolonialism</li></ul></div><div class="subcard"><h3>Pedagogy &amp; 21st-century skills</h3><p>Lectures and discussions, review of articles and documentary films.</p><p><strong>21st-century skills (proposed)</strong></p><div class="tagrow"><span class="tag">Critical thinking</span><span class="tag">Analytical thinking</span><span class="tag">Written and oral communication</span></div></div></div><div class="subcard" style="margin-top:16px"><h3>Sustainable Development Goals (proposed)</h3><div class="tagrow"><span class="tag">SDG 5 · Gender equality</span><span class="tag">SDG 10 · Reduced inequalities</span><span class="tag">SDG 13 · Climate action</span></div></div></section><section id="outcomes"><p class="eyebrow">02 · What you will learn</p><h2>Course learning outcomes</h2><p>By the end of the course, students will be able to:</p><div class="table-wrap"><table><tbody><tr><th>Ref.</th><th>Outcome description</th><th>RBT domain</th><th>Highest RBT level</th></tr><tr><td>CO1</td><td>Demonstrate an understanding of the major critical traditions in political theory and their historical evolution</td><td>Cognitive</td><td>L2 – Understand</td></tr><tr><td>CO2</td><td>Critically engage with concepts of power, ideology and domination through the lens of critical thought</td><td>Cognitive</td><td>L4 – Analyse</td></tr><tr><td>CO3</td><td>Analyse contemporary political, social and ecological issues using insights from critical theory</td><td>Cognitive</td><td>L4 – Analyse</td></tr><tr><td>CO4</td><td>Develop coherent analytical arguments in written and oral forms on debates in critical political theory</td><td>Cognitive</td><td>L5 – Evaluate</td></tr></tbody></table></div></section><section id="units"><p class="eyebrow">03 · Syllabus</p><h2>Syllabus</h2><p class="section-note">Unit teaching hours and topic titles are reproduced from the course plan.</p><div class="unit-grid syllabus-units"><article class="unit"><div class="unit-head"><span class="unit-num">UNIT I</span><span class="hours">15 teaching hours</span></div><h3>Introduction to Critical Political Theory</h3><ul><li>The meaning and purpose of critique — 4 hours</li><li>The Frankfurt School and the origins of critical theory — 4 hours</li><li>Enlightenment, modernity and the question of emancipation — 4 hours</li><li>Power, ideology and culture — 3 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT II</span><span class="hours">15 teaching hours</span></div><h3>Ecology and Neo-Marxism</h3><ul><li>Marx’s critique of capitalism and alienation — 4 hours</li><li>Gramsci’s concept of cultural hegemony — 3 hours</li><li>Ecological traditions of political thought: Murray Bookchin and Vandana Shiva — 3 hours</li><li>Ecological traditions of political thought: political ecology and environmental justice — 3 hours</li><li>Environmental justice and the political ecology of resistance — 2 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT III</span><span class="hours">15 teaching hours</span></div><h3>Feminist, Postcolonial and Critical Race Traditions</h3><ul><li>Feminist political theory: gender, patriarchy and the public-private divide — 4 hours</li><li>Postcolonial theory: empire, knowledge and resistance — 4 hours</li><li>Critical race theory: race, power and the state — 4 hours</li><li>Intersectionality and global feminist thought — 3 hours</li></ul></article><article class="unit"><div class="unit-head"><span class="unit-num">UNIT IV</span><span class="hours">15 teaching hours</span></div><h3>Contemporary Critical Traditions and the Politics of Resistance</h3><ul><li>Foucault: power, discourse and biopolitics — 4 hours</li><li>Judith Butler and the politics of performativity — 4 hours</li><li>Achille Mbembe and necropolitics — 3 hours</li><li>Decolonizing political theory: Global South perspectives — 4 hours</li></ul></article></div></section><section id="topics"><p class="eyebrow">04 · Syllabus</p><h2>Topic breakdown</h2><div class="table-wrap"><table><tbody><tr><th>Topic no.</th><th>Content description</th><th>Hours</th></tr><tr><td>U1-T1</td><td>The meaning and purpose of critique</td><td>4</td></tr><tr><td>U1-T2</td><td>The Frankfurt School and the origins of critical theory</td><td>4</td></tr><tr><td>U1-T3</td><td>Enlightenment, modernity and the question of emancipation</td><td>4</td></tr><tr><td>U1-T4</td><td>Power, ideology and culture</td><td>3</td></tr><tr><td>U2-T1</td><td>Marx’s critique of capitalism and alienation</td><td>4</td></tr><tr><td>U2-T2</td><td>Gramsci’s concept of cultural hegemony</td><td>3</td></tr><tr><td>U2-T3</td><td>Ecological traditions of political thought: Murray Bookchin and Vandana Shiva</td><td>3</td></tr><tr><td>U2-T4</td><td>Ecological traditions of political thought: political ecology and environmental justice</td><td>3</td></tr><tr><td>U2-T5</td><td>Environmental justice and the political ecology of resistance</td><td>2</td></tr><tr><td>U3-T1</td><td>Feminist political theory: gender, patriarchy and the public-private divide</td><td>4</td></tr><tr><td>U3-T2</td><td>Postcolonial theory: empire, knowledge and resistance</td><td>4</td></tr><tr><td>U3-T3</td><td>Critical race theory: race, power and the state</td><td>4</td></tr><tr><td>U3-T4</td><td>Intersectionality and global feminist thought</td><td>3</td></tr><tr><td>U4-T1</td><td>Foucault: power, discourse and biopolitics</td><td>4</td></tr><tr><td>U4-T2</td><td>Judith Butler and the politics of performativity</td><td>4</td></tr><tr><td>U4-T3</td><td>Achille Mbembe and necropolitics</td><td>3</td></tr><tr><td>U4-T4</td><td>Decolonizing political theory: Global South perspectives</td><td>4</td></tr></tbody></table></div></section><section id="lesson-plan"><p class="eyebrow">05 · Week by week</p><h2>15-week teaching plan</h2><div class="callout">Fifteen weeks at 4 contact hours a week give 60 hours. Units change mid-week in Weeks 4, 8 and 12 so that each unit totals exactly 15 hours. † marks a suggested supplementary reading.</div><details class="week"><summary><span class="weekno">Week 1</span><span class="weektopic">Course orientation; the meaning and purpose of critique (U1-T1, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, discussion, inquiry-based learning</p></div><div><h4>Reference resources</h4><p>Horkheimer, “Traditional and Critical Theory” (Critical Theory: Selected Essays); Benhabib, Critique, Norm, and Utopia (opening chapters)</p><h4>Additional details</h4><p>CIA 3, Essay 1 written in class without readings, as a baseline</p></div></div></details><details class="week"><summary><span class="weekno">Week 2</span><span class="weektopic">The Frankfurt School and the origins of critical theory (U1-T2, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Horkheimer (selected essays); Adorno, Minima Moralia (selected aphorisms); Benhabib; † Adorno and Horkheimer, Dialectic of Enlightenment</p><h4>Additional details</h4><p>Essay 1 collected and held by the instructor</p></div></div></details><details class="week"><summary><span class="weekno">Week 3</span><span class="weektopic">Enlightenment, modernity and the question of emancipation (U1-T3, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, debate</p></div><div><h4>Reference resources</h4><p>Habermas, The Theory of Communicative Action; Adorno, Minima Moralia; † Kant, “What Is Enlightenment?”; † Adorno and Horkheimer</p><h4>Additional details</h4><p>Article review 1 on technology, rationality and freedom (prepares for Essay 2)</p></div></div></details><details class="week"><summary><span class="weekno">Week 4</span><span class="weektopic">Power, ideology and culture (U1-T4, 3 h); Marx’s critique of capitalism and alienation, introduction (U2-T1, 1 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U1, U2</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Althusser, “Ideology and Ideological State Apparatuses”; Marx, Economic and Philosophic Manuscripts of 1844; † Marcuse, One-Dimensional Man</p><h4>Additional details</h4><p>CIA 1, in-class close reading and summary (instructor-selected text from Unit I readings). Unit I complete</p></div></div></details><details class="week"><summary><span class="weekno">Week 5</span><span class="weektopic">Marx’s critique of capitalism and alienation (U2-T1, 3 h); Gramsci on cultural hegemony (U2-T2, 1 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Marx, Manuscripts of 1844 (estranged labour); Gramsci, Selections from the Prison Notebooks</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 6</span><span class="weektopic">Gramsci on cultural hegemony (U2-T2, 2 h); Bookchin and Shiva (U2-T3, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Gramsci; Mouffe, The Return of the Political; † Bookchin, The Ecology of Freedom; † Shiva, Staying Alive</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 7</span><span class="weektopic">Bookchin and Shiva (U2-T3, 1 h); political ecology and environmental justice (U2-T4, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, documentary screening</p></div><div><h4>Reference resources</h4><p>O’Connor, Natural Causes; † Robbins, Political Ecology; † Guha and Martinez-Alier, Varieties of Environmentalism</p><h4>Additional details</h4><p>Documentary screening and discussion (instructor to select, e.g. The Story of Stuff)</p></div></div></details><details class="week"><summary><span class="weekno">Week 8</span><span class="weektopic">Environmental justice and the political ecology of resistance (U2-T5, 2 h); feminist political theory: gender, patriarchy and the public-private divide (U3-T1, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U2, U3</p><h4>Andragogy</h4><p>Lecture, discussion, research-based learning</p></div><div><h4>Reference resources</h4><p>† Nixon, Slow Violence; O’Connor; hooks, Feminist Theory: From Margin to Center</p><h4>Additional details</h4><p>Unit II complete; revision for MSE</p></div></div></details><details class="week"><summary><span class="weekno">Week 9</span><span class="weektopic">Feminist political theory (U3-T1, 2 h); postcolonial theory: empire, knowledge and resistance (U3-T2, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>hooks; Fraser, Fortunes of Feminism; † Pateman, The Sexual Contract; Said, Orientalism (introduction)</p><h4>Additional details</h4><p>MSE (CIA 2) on Units I–II, tentative; date per centralised schedule. Article review 2 on feminist theory</p></div></div></details><details class="week"><summary><span class="weekno">Week 10</span><span class="weektopic">Postcolonial theory (U3-T2, 2 h); critical race theory: race, power and the state (U3-T3, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, discussion</p></div><div><h4>Reference resources</h4><p>Said, Orientalism; † Fanon, The Wretched of the Earth; Young, Justice and the Politics of Difference; † Mills, The Racial Contract</p><h4>Additional details</h4><p>—</p></div></div></details><details class="week"><summary><span class="weekno">Week 11</span><span class="weektopic">Critical race theory (U3-T3, 2 h); intersectionality and global feminist thought (U3-T4, 2 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3</p><h4>Andragogy</h4><p>Lecture, discussion, problem-based learning</p></div><div><h4>Reference resources</h4><p>Crenshaw, “Mapping the Margins”; Mohanty, “Under Western Eyes Revisited”; hooks; † Mills</p><h4>Additional details</h4><p>Documentary screening and discussion (instructor to select, e.g. 13th)</p></div></div></details><details class="week"><summary><span class="weekno">Week 12</span><span class="weektopic">Intersectionality and global feminist thought (U3-T4, 1 h); Foucault on power, discourse and biopolitics (U4-T1, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U3, U4</p><h4>Andragogy</h4><p>Lecture, discussion, inquiry-based learning</p></div><div><h4>Reference resources</h4><p>Mohanty; Foucault, Discipline and Punish (“Panopticism”); † Foucault, The History of Sexuality, Vol. 1</p><h4>Additional details</h4><p>Unit III complete. Article review 3 on power and surveillance</p></div></div></details><details class="week"><summary><span class="weekno">Week 13</span><span class="weektopic">Foucault (U4-T1, 1 h); Judith Butler and the politics of performativity (U4-T2, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, discussion, debate</p></div><div><h4>Reference resources</h4><p>Butler, Gender Trouble; Brown, Undoing the Demos; Foucault</p><h4>Additional details</h4><p>CIA 3, Essay 2 set (technology and human freedom)</p></div></div></details><details class="week"><summary><span class="weekno">Week 14</span><span class="weektopic">Butler (U4-T2, 1 h); Achille Mbembe and necropolitics (U4-T3, 3 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, discussion, documentary screening</p></div><div><h4>Reference resources</h4><p>Butler; Connolly, Identity/Difference; Mbembe, “Necropolitics”</p><h4>Additional details</h4><p>CIA 3, Essay 2 due. Documentary screening and discussion (instructor to select, e.g. Examined Life)</p></div></div></details><details class="week"><summary><span class="weekno">Week 15</span><span class="weektopic">Decolonizing political theory: Global South perspectives (U4-T4, 4 h)</span></summary><div class="weekbody"><div><h4>Unit</h4><p>U4</p><h4>Andragogy</h4><p>Lecture, inquiry-based learning, problem-based learning</p></div><div><h4>Reference resources</h4><p>Mbembe; Said; Mohanty; † Fanon; † Santos, Epistemologies of the South</p><h4>Additional details</h4><p>CIA 3, Reflective Essay due. Course review and ESE preparation. Unit IV complete</p></div></div></details></section><section id="course-diary"><p class="eyebrow">06 · Live Log</p><div class="diary-head-row"><h2>Course Diary</h2><div class="diary-head-actions"><span id="diaryStatus" class="section-note" style="margin:0;font-size:.84rem">Loading live sheet…</span><button type="button" class="diary-action-btn" onclick="loadDiaryCSV(true)">Refresh</button><a class="diary-sheet-link" href="https://docs.google.com/spreadsheets/d/1P7ReYGkmffgbQtfkx_8pQGD8ngk-OhlcsBPJCMYxl2I/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Open Sheet ↗</a></div></div><p>A date-by-date log of classes conducted, topics covered, and remarks. Synced live with the Course Diary Google Sheet.</p><div class="diary-stats" id="diaryStats"></div><div class="diary-controls"><div class="diary-filters" id="diaryFilters"></div><input class="diary-search-input" id="diarySearch" type="text" placeholder="Search diary by topic, thinker, or term…" oninput="renderDiaryList()" /><button type="button" class="diary-sort-btn" id="diarySortBtn" onclick="toggleDiarySort()">Newest first ↓</button></div><div class="diary-grid"><div class="diary-list" id="diaryList"></div><div class="diary-detail" id="diaryDetail"><p class="section-note" style="margin:0">Select a class date to view its summary.</p></div></div></section><section id="readings"><p class="eyebrow">07 · Reference materials</p><h2>Reading lists &amp; audiovisual sources</h2><div class="resource-search"><label for="resource-search-input">Search reading materials and resources</label><input id="resource-search-input" type="search" placeholder="Search readings, authors, films, videos, lectures…" autocomplete="off" aria-describedby="resource-search-count" /><span id="resource-search-count" class="search-count" aria-live="polite">All resources</span></div><p id="resource-search-empty" class="resource-empty">No matching resources found.</p><div class="resource-columns"><div class="resource-stack reading-stack"><div class="subcard"><h3>Essential readings</h3><ul><li>Adorno, Theodor. Minima Moralia: Reflections from Damaged Life. Verso, 2005.</li><li>Althusser, Louis. “Ideology and Ideological State Apparatuses.” Lenin and Philosophy and Other Essays. Monthly Review Press, 1971.</li><li>Benhabib, Seyla. Critique, Norm, and Utopia: A Study of the Foundations of Critical Theory. Columbia University Press, 1986.</li><li>Brown, Wendy. Undoing the Demos: Neoliberalism’s Stealth Revolution. Zone Books, 2015.</li><li>Butler, Judith. Gender Trouble: Feminism and the Subversion of Identity. Routledge, 1990.</li><li>Connolly, William E. Identity/Difference: Democratic Negotiations of Political Paradox. University of Minnesota Press, 2002.</li><li>Crenshaw, Kimberlé. “Mapping the Margins: Intersectionality, Identity Politics, and Violence Against Women of Color.” Stanford Law Review 43.6 (1991).</li><li>Foucault, Michel. Discipline and Punish: The Birth of the Prison. Vintage, 1977.</li><li>Fraser, Nancy. Fortunes of Feminism: From State-Managed Capitalism to Neoliberal Crisis. Verso, 2013.</li><li>Gramsci, Antonio. Selections from the Prison Notebooks. International Publishers, 1971.</li><li>Habermas, Jürgen. The Theory of Communicative Action. Beacon Press, 1984.</li><li>Horkheimer, Max. Critical Theory: Selected Essays. Continuum, 1982.</li><li>hooks, bell. Feminist Theory: From Margin to Center. South End Press, 1984.</li><li>Marx, Karl. Economic and Philosophic Manuscripts of 1844.</li><li>Mbembe, Achille. “Necropolitics.” Public Culture 15.1 (2003): 11–40.</li><li>Mohanty, Chandra Talpade. “Under Western Eyes Revisited.” Signs 28.2 (2003): 499–535.</li><li>Mouffe, Chantal. The Return of the Political. Verso, 1993.</li><li>O’Connor, James. Natural Causes: Essays in Ecological Marxism. Guilford Press, 1998.</li><li>Said, Edward W. Orientalism. Penguin, 1978.</li><li>Young, Iris Marion. Justice and the Politics of Difference. Princeton University Press, 1990.</li></ul><h3>Suggested supplementary readings</h3><p><em>Not in the syllabus; added where a topic has no essential reading, marked † in the lesson plan.</em></p><ul><li>Adorno, Theodor and Max Horkheimer. Dialectic of Enlightenment. 1947.</li><li>Bookchin, Murray. The Ecology of Freedom. 1982.</li><li>Fanon, Frantz. The Wretched of the Earth. 1961.</li><li>Foucault, Michel. The History of Sexuality, Vol. 1. 1976.</li><li>Guha, Ramachandra and Joan Martinez-Alier. Varieties of Environmentalism: Essays North and South. 1997.</li><li>Kant, Immanuel. “An Answer to the Question: What Is Enlightenment?” 1784.</li><li>Marcuse, Herbert. One-Dimensional Man. 1964.</li><li>Mills, Charles W. The Racial Contract. 1997.</li><li>Nixon, Rob. Slow Violence and the Environmentalism of the Poor. Harvard University Press, 2011.</li><li>Pateman, Carole. The Sexual Contract. 1988.</li><li>Robbins, Paul. Political Ecology: A Critical Introduction. 2004.</li><li>Santos, Boaventura de Sousa. Epistemologies of the South. Routledge, 2014.</li><li>Shiva, Vandana. Staying Alive: Women, Ecology and Development. 1988.</li></ul></div></div><div class="resource-stack audiovisual-stack"><div class="subcard"><h3>Audio / video lectures and interviews</h3><ul>
 <li><a href="https://www.youtube.com/watch?v=7bkFlJfxyF0">Queer Theory and Gender Performativity</a>, Paul Fry, and other parts of <em>Introduction to Theory of Literature</em>, Yale Open Courses</li>
 <li><a href="https://www.youtube.com/watch?v=Bo7o2LYATDc">Judith Butler: Your Behavior Creates Your Gender</a>, Big Think</li>
 <li>Parts of Rick Roderick’s lecture series, <em><a href="https://www.youtube.com/watch?v=4wetwETy4u0&amp;list=PLO0OjgiX775j2x7RlAGqDL991X7ePOs69">The Self Under Siege: Philosophy in the 20th Century</a></em></li>
@@ -151,210 +173,159 @@ main{min-width:0}section{background:var(--white);border:1px solid var(--line);bo
   });
 })();
 </script><script>
-(function(){
-  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdqqd9PcZUHVHJXWVzyFv5jrOYlav71x2CaRX3jTk0pZrtWt5B3wJT_PAm8iJ_g_z4eLoqBbkHR8cJ/pub?gid=0&single=true&output=csv";
-  const searchEl = document.getElementById("diary-search");
-  const selectEl = document.getElementById("diary-date-select");
-  const prevEl = document.getElementById("diary-prev");
-  const nextEl = document.getElementById("diary-next");
-  const refreshEl = document.getElementById("diary-refresh");
-  const statusEl = document.getElementById("diary-status");
-  const cardEl = document.getElementById("diary-card-container");
-  if(!searchEl || !selectEl || !cardEl || !statusEl) return;
+const DIARY_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTdqqd9PcZUHVHJXWVzyFv5jrOYlav71x2CaRX3jTk0pZrtWt5B3wJT_PAm8iJ_g_z4eLoqBbkHR8cJ/pub?gid=0&single=true&output=csv";
+let diaryEntries = [];
+let diaryFilter = 'ALL';
+let diaryNewestFirst = true;
+let selectedDiaryIdx = 0;
 
-  let entries = [];
-  let filtered = [];
-  let currentPos = 0;
+function parseDiaryCSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (c === '"' && next === '"') { cur += '"'; i++; }
+      else if (c === '"') { inQuotes = false; }
+      else { cur += c; }
+    } else {
+      if (c === '"') { inQuotes = true; }
+      else if (c === ',') { row.push(cur.trim()); cur = ''; }
+      else if (c === '\n' || (c === '\r' && next === '\n')) {
+        row.push(cur.trim()); rows.push(row); row = []; cur = '';
+        if (c === '\r') i++;
+      } else if (c === '\r') {
+        row.push(cur.trim()); rows.push(row); row = []; cur = '';
+      } else { cur += c; }
+    }
+  }
+  if (cur.length > 0 || row.length > 0) { row.push(cur.trim()); rows.push(row); }
+  return rows;
+}
 
-  function parseCSV(text){
-    const result = [];
-    let row = [];
-    let cell = "";
-    let inQuotes = false;
-    for(let i = 0; i < text.length; i++){
-      const ch = text[i];
-      const next = text[i + 1];
-      if(inQuotes){
-        if(ch === '"' && next === '"'){
-          cell += '"';
-          i++;
-        } else if(ch === '"'){
-          inQuotes = false;
-        } else {
-          cell += ch;
-        }
-      } else {
-        if(ch === '"'){
-          inQuotes = true;
-        } else if(ch === ','){
-          row.push(cell.trim());
-          cell = "";
-        } else if(ch === '\r' && next === '\n'){
-          row.push(cell.trim());
-          if(row.some(c => c !== "")) result.push(row);
-          row = [];
-          cell = "";
-          i++;
-        } else if(ch === '\n' || ch === '\r'){
-          row.push(cell.trim());
-          if(row.some(c => c !== "")) result.push(row);
-          row = [];
-          cell = "";
-        } else {
-          cell += ch;
-        }
+function formatUnitLabel(u) {
+  if (!u || u === '-') return 'Orientation';
+  return /^\d+$/.test(u) ? 'Unit ' + u : u;
+}
+
+function initDiaryUI() {
+  const total = diaryEntries.length;
+  const latest = total ? diaryEntries[total - 1] : null;
+  const units = [...new Set(diaryEntries.map(e => formatUnitLabel(e.unit)))];
+  document.getElementById('diaryStats').innerHTML = `
+    <div class="diary-stat"><strong>${total}</strong><span>Classes Logged</span></div>
+    <div class="diary-stat"><strong>${latest ? formatUnitLabel(latest.unit) : '-'}</strong><span>Current Unit</span></div>
+    <div class="diary-stat"><strong>${latest ? latest.date : '-'}</strong><span>Latest Session</span></div>
+  `;
+  const filtersEl = document.getElementById('diaryFilters');
+  filtersEl.innerHTML = `<button type="button" class="diary-pill ${diaryFilter==='ALL'?'active':''}" onclick="setDiaryFilter('ALL')">All (${total})</button>` +
+    units.map(u => {
+      const count = diaryEntries.filter(e => formatUnitLabel(e.unit) === u).length;
+      return `<button type="button" class="diary-pill ${diaryFilter===u?'active':''}" onclick="setDiaryFilter('${u.replace(/'/g, "\\'")}')">${u} (${count})</button>`;
+    }).join('');
+  renderDiaryList();
+}
+
+function setDiaryFilter(f) {
+  diaryFilter = f;
+  initDiaryUI();
+}
+
+function toggleDiarySort() {
+  diaryNewestFirst = !diaryNewestFirst;
+  document.getElementById('diarySortBtn').textContent = diaryNewestFirst ? 'Newest first ↓' : 'Oldest first ↑';
+  renderDiaryList();
+}
+
+function renderDiaryList() {
+  const q = (document.getElementById('diarySearch').value || '').toLowerCase();
+  let indexed = diaryEntries.map((e, i) => ({ ...e, _idx: i }));
+  if (diaryFilter !== 'ALL') {
+    indexed = indexed.filter(e => formatUnitLabel(e.unit) === diaryFilter);
+  }
+  if (q) {
+    indexed = indexed.filter(e =>
+      (e.date + ' ' + e.summary + ' ' + e.remarks).toLowerCase().includes(q)
+    );
+  }
+  if (diaryNewestFirst) indexed.reverse();
+
+  const listEl = document.getElementById('diaryList');
+  if (!indexed.length) {
+    listEl.innerHTML = '<div style="padding:1rem" class="section-note">No matching classes found.</div>';
+    document.getElementById('diaryDetail').innerHTML = '<p class="section-note" style="margin:0">No class selected.</p>';
+    return;
+  }
+  if (!indexed.some(e => e._idx === selectedDiaryIdx)) {
+    selectedDiaryIdx = indexed[0]._idx;
+  }
+  listEl.innerHTML = indexed.map(e => `
+    <div class="diary-item ${e._idx === selectedDiaryIdx ? 'active' : ''}" onclick="selectDiaryEntry(${e._idx})">
+      <span class="diary-date">${e.date}</span>
+      <span class="diary-unit-badge">${formatUnitLabel(e.unit)}</span>
+    </div>
+  `).join('');
+  showDiaryDetail(selectedDiaryIdx);
+}
+
+function selectDiaryEntry(idx) {
+  selectedDiaryIdx = idx;
+  renderDiaryList();
+}
+
+function showDiaryDetail(idx) {
+  const e = diaryEntries[idx];
+  if (!e) return;
+  const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let extra = '';
+  if (e.remarks) extra += `<div class="diary-box"><h4>Remarks</h4><p>${esc(e.remarks)}</p></div>`;
+  document.getElementById('diaryDetail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.8rem">
+      <h3 style="margin:0">${esc(e.date)}</h3>
+      <span class="diary-unit-badge">${esc(formatUnitLabel(e.unit))}</span>
+    </div>
+    <div class="diary-summary">${e.summary ? esc(e.summary) : '<span class="section-note">No summary recorded.</span>'}</div>
+    ${extra}
+  `;
+}
+
+async function loadDiaryCSV(manual = false) {
+  const statusEl = document.getElementById('diaryStatus');
+  if (manual) statusEl.textContent = 'Syncing…';
+  try {
+    const res = await fetch(DIARY_CSV_URL + '&t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Network error');
+    const text = await res.text();
+    const rows = parseDiaryCSV(text);
+    if (rows.length > 0) {
+      const parsed = [];
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r[0] && !r[2]) continue;
+        if (r[0].toLowerCase() === 'date' || (r[1] && r[1].toLowerCase() === 'unit')) continue;
+        if (/course\s*diary/i.test(r[0])) continue;
+        parsed.push({
+          date: r[0] || '',
+          unit: r[1] || '',
+          summary: r[2] || '',
+          remarks: r[5] || ''
+        });
+      }
+      if (parsed.length) {
+        diaryEntries = parsed;
+        selectedDiaryIdx = diaryEntries.length - 1;
+        initDiaryUI();
+        statusEl.textContent = 'Synced with Google Sheets';
+        return;
       }
     }
-    if(cell.length > 0 || row.length > 0){
-      row.push(cell.trim());
-      if(row.some(c => c !== "")) result.push(row);
-    }
-    return result;
+    throw new Error('Empty sheet');
+  } catch (err) {
+    initDiaryUI();
+    statusEl.textContent = 'Unable to load live sheet';
   }
+}
 
-  function escapeHtml(str){
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function extractEntries(parsed){
-    // Find header row if present, otherwise start from row 0
-    let headerIdx = parsed.findIndex(r => r.some(c => /^date$/i.test(c)));
-    let dataRows = headerIdx !== -1 ? parsed.slice(headerIdx + 1) : parsed;
-
-    // Filter out title/banner rows and keep only rows with a date-like value or valid entry
-    const datePattern = /\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{2,4}/;
-    const list = [];
-    dataRows.forEach(r => {
-      // Skip if it looks like a banner row (e.g. only 1 non-empty cell and no date)
-      const nonEmpty = r.filter(c => c !== "");
-      if(nonEmpty.length === 0) return;
-      if(nonEmpty.length === 1 && !datePattern.test(nonEmpty[0])) return;
-
-      // Identify date column: first cell matching datePattern, or column 0
-      let dIdx = r.findIndex(c => datePattern.test(c));
-      if(dIdx === -1) dIdx = 0;
-      const dateVal = r[dIdx];
-
-      // Identify description column: longest text cell after date (ignoring short numeric hour cells)
-      let descVal = "";
-      let bestLen = 0;
-      for(let i = 0; i < r.length; i++){
-        if(i === dIdx) continue;
-        const val = r[i];
-        if(!val) continue;
-        if(/^\d+(\.\d+)?$/.test(val)) continue; // skip pure numbers like hours
-        if(val.length > bestLen){
-          bestLen = val.length;
-          descVal = val;
-        }
-      }
-      if(!dateVal && !descVal) return;
-      list.push({ date: dateVal || "Undated", desc: descVal || "—" });
-    });
-    return list;
-  }
-
-  function applyFilter(){
-    const q = (searchEl.value || "").trim().toLowerCase();
-    filtered = [];
-    for(let i = entries.length - 1; i >= 0; i--){
-      const e = entries[i];
-      if(!q || e.date.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q)){
-        filtered.push({ idx: i, date: e.date, desc: e.desc });
-      }
-    }
-    currentPos = 0;
-    populateDropdown();
-    renderEntry();
-  }
-
-  function populateDropdown(){
-    if(filtered.length === 0){
-      selectEl.innerHTML = '<option value="">No matching dates</option>';
-      selectEl.disabled = true;
-      prevEl.disabled = true;
-      nextEl.disabled = true;
-      return;
-    }
-    selectEl.disabled = false;
-    selectEl.innerHTML = filtered.map((item, pos) => {
-      const firstLine = item.desc.split(/\r?\n/)[0];
-      const snippet = firstLine.length > 42 ? firstLine.slice(0, 42) + "…" : firstLine;
-      const label = (snippet && snippet !== "—") ? (item.date + " — " + snippet) : item.date;
-      return '<option value="' + pos + '">' + escapeHtml(label) + '</option>';
-    }).join("");
-    selectEl.value = String(currentPos);
-  }
-
-  function renderEntry(){
-    if(filtered.length === 0){
-      statusEl.textContent = entries.length === 0 ? "No entries recorded in the course diary yet." : "No entries match your search.";
-      cardEl.innerHTML = "";
-      prevEl.disabled = true;
-      nextEl.disabled = true;
-      return;
-    }
-
-    const item = filtered[currentPos];
-    nextEl.disabled = currentPos <= 0;
-    prevEl.disabled = currentPos >= filtered.length - 1;
-    selectEl.value = String(currentPos);
-
-    const q = (searchEl.value || "").trim();
-    statusEl.textContent = q
-      ? ("Match " + (currentPos + 1) + " of " + filtered.length + " (" + entries.length + " total)")
-      : ("Entry " + (item.idx + 1) + " of " + entries.length);
-
-    cardEl.innerHTML =
-      '<div class="diary-entry-card">' +
-        '<div class="diary-entry-head">' +
-          '<h3 class="diary-entry-date">' + escapeHtml(item.date) + '</h3>' +
-          '<span class="diary-entry-index">' + (item.idx + 1) + ' / ' + entries.length + '</span>' +
-        '</div>' +
-        '<p class="diary-entry-desc">' + escapeHtml(item.desc) + '</p>' +
-      '</div>';
-  }
-
-  async function loadDiary(){
-    statusEl.textContent = "Syncing with Google Sheets…";
-    try{
-      const url = CSV_URL + "&_t=" + Date.now();
-      const res = await fetch(url, { cache: "no-store" });
-      if(!res.ok) throw new Error("HTTP " + res.status);
-      const text = await res.text();
-      const parsed = parseCSV(text);
-      entries = extractEntries(parsed);
-      applyFilter();
-    } catch(err){
-      statusEl.innerHTML = 'Unable to load live diary data right now. <a href="https://docs.google.com/spreadsheets/d/1P7ReYGkmffgbQtfkx_8pQGD8ngk-OhlcsBPJCMYxl2I/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Open the Google Sheet directly</a>.';
-    }
-  }
-
-  searchEl.addEventListener("input", applyFilter);
-  selectEl.addEventListener("change", function(){
-    const pos = parseInt(selectEl.value, 10);
-    if(!isNaN(pos) && pos >= 0 && pos < filtered.length){
-      currentPos = pos;
-      renderEntry();
-    }
-  });
-  prevEl.addEventListener("click", function(){
-    if(currentPos < filtered.length - 1){
-      currentPos++;
-      renderEntry();
-    }
-  });
-  nextEl.addEventListener("click", function(){
-    if(currentPos > 0){
-      currentPos--;
-      renderEntry();
-    }
-  });
-  refreshEl.addEventListener("click", loadDiary);
-  loadDiary();
-})();
+initDiaryUI();
+loadDiaryCSV();
 </script></body></html>
